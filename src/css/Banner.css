@@ -15,7 +15,8 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
 }
 
-.banner-wrap img {
+.banner-wrap img,
+.banner-wrap video {
   width: 100%;
   height: auto;
   display: block;

@@ -5,10 +5,10 @@ export default function Banner() {
     return (
     <>
         <Link className="banner-wrap" to="/musica">
-            <img src="/img/FORGER-Music.png" alt="Banner" />
+            <video src="/videos/fgs26.mp4" autoPlay muted loop playsInline />
         </Link>
         <Link className="banner-subtitulo" to="/musica">Escucha tu música favorita en cualquier lugar</Link>
-        <Link className="btn-music" to="/musica">Escuchar</Link>
+        {/* <Link className="btn-music" to="/musica">Escuchar</Link> */}
     </>
     )
 }
