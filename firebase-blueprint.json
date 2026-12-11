@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User account profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "WishlistItem": {
+      "title": "Wishlist Item",
+      "description": "Saved product or favorite item in user wishlist",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["id", "userId", "productId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "WishlistItem" },
+      "description": "User wishlist items collection"
+    },
+    "/test/connection": {
+      "schema": {
+        "title": "Connection Test",
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" }
+        }
+      },
+      "description": "Connection test document"
+    }
+  }
+}
