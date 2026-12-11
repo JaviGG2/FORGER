@@ -39,6 +39,28 @@
 
 @media (max-width: 800px) {
   .header-nav {
-    gap: 20px;
+    gap: 18px;
+  }
+
+  .header-link {
+    font-size: 13px;
+  }
+
+  .header-logo {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-nav {
+    gap: 12px;
+  }
+
+  .header-link {
+    font-size: 12px;
+  }
+
+  .header-logo {
+    font-size: 21px;
   }
 }

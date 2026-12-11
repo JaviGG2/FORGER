@@ -8,6 +8,7 @@ import ProductoGuru from './pages/ProductoGuru'
 import ProductoBoss from './pages/ProductoBoss'
 import Eventos from './pages/eventos/Eventos'
 import EventoForgerLan from './pages/eventos/EventoForgerLive'
+import ForgerGameShow26 from './pages/eventos/ForgerGameShow26'
 import SistemaOperativo from './pages/SistemaOperativo'
 import Musica from './pages/Musica'
 import ScrollToTop from './components/ScrollToTop'
@@ -19,6 +20,8 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
+        <Route path="/nominaciones" element={<ForgerGameShow26 />} />
+        <Route path="/eventos/forger-game-show-26" element={<ForgerGameShow26 />} />
         <Route element={<Layout />}>
           <Route path="/" element={<><Banner /><Home /></>} />
           <Route path="/productos" element={<Productos />} />
