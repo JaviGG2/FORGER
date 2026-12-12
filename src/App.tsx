@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Banner from './components/Banner'
@@ -15,6 +16,8 @@ import ScrollToTop from './components/ScrollToTop'
 
 import './css/estilos.css'
 
+const Carnet = lazy(() => import('./pages/Carnet'))
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -22,6 +25,14 @@ export default function App() {
       <Routes>
         <Route path="/nominaciones" element={<ForgerGameShow26 />} />
         <Route path="/eventos/forger-game-show-26" element={<ForgerGameShow26 />} />
+        <Route
+          path="/carnet"
+          element={
+            <Suspense fallback={null}>
+              <Carnet />
+            </Suspense>
+          }
+        />
         <Route element={<Layout />}>
           <Route path="/" element={<><Banner /><Home /></>} />
           <Route path="/productos" element={<Productos />} />

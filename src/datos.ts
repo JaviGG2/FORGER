@@ -33,7 +33,8 @@ export const navLinks = [
   { ruta: '/', texto: 'Inicio' },
   { ruta: '/productos', texto: 'Productos' },
  
-  { ruta: '/musica', texto: 'Music'}
+  { ruta: '/musica', texto: 'Music'},
+  { ruta: '/carnet', texto: 'Carnet'}
 ]
 
 export const lema = 'VIVE LO EPICO'

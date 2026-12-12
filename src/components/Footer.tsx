@@ -11,6 +11,7 @@ const COLUMNAS = [
       { ruta: '/musica', texto: 'Music' },
       { ruta: '/sistema-operativo', texto: 'Sistema Operativo' },
       { ruta: '/eventos', texto: 'Eventos' },
+      { ruta: '/carnet', texto: 'Carnet del evento' },
     ],
   },
   {
