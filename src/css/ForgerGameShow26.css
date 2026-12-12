@@ -1902,3 +1902,165 @@
     .fgs26 .brand-year{ display: inline-flex; }
     .fgs26 .brand-logo{ height: 30px; }
   }
+
+  /* ============================================================
+     TENDENCIAS DE VOTACIÓN (estimación con flechas)
+     ============================================================ */
+  .trends{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: clamp(24px, 4vh, 44px);
+    border-top: 1px solid var(--line);
+  }
+  .trends-head{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .trends-heading{ max-width: 620px; }
+  .trends-title{
+    margin: 6px 0 0;
+    font-size: clamp(28px, 3.4vw, 44px);
+  }
+  .trends-sub{
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .trends-status{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    color: var(--muted-2);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .trends-live{
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--muted-2);
+  }
+  .trends-live.is-live{
+    background: var(--text);
+    animation: trends-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes trends-pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 var(--gold-wash); }
+    50%{ box-shadow: 0 0 0 5px var(--gold-wash); }
+  }
+  .trends-legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 20px;
+  }
+  .trend-badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 99px;
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .trend-symbol{ font-size: 13px; line-height: 1; }
+  .trends-row .trend-label{ display: none; }
+  .trend-badge.is-up{
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+  .trend-badge.is-down{
+    border-color: var(--line-gold);
+    background: var(--gold-wash);
+    color: var(--text);
+  }
+  .trend-badge.is-flat{
+    border-color: var(--line);
+    background: transparent;
+    color: var(--muted-2);
+  }
+  .trends-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trends-card{
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  .trends-card-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .trends-card-head h3{
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .trends-list{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .trends-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .trends-row + .trends-row{ border-top: 1px solid var(--line); }
+  .trends-name{ min-width: 0; color: var(--text); }
+  .trends-empty{
+    margin: 4px 0;
+    padding: 26px 0;
+    color: var(--muted-2);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .trends-foot{
+    margin-top: 14px;
+    color: var(--muted-2);
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+  @media (max-width: 860px){
+    .trends-grid{ grid-template-columns: 1fr; }
+    .trends-head{ align-items: flex-start; }
+  }
+  @media (max-width: 520px){
+    .trends{ padding-top: 22px; }
+    .trends-row{ font-size: 11px; }
+  }

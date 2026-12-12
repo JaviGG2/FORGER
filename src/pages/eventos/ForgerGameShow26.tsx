@@ -7,10 +7,11 @@ import {
   createAdminSession,
   createBallot,
   fetchBallots,
+  fetchTrends,
   resetBallots,
   Fgs26ApiError,
 } from '../../servicios/fgs26Api'
-import type { StoredBallot } from '../../servicios/fgs26Api'
+import type { StoredBallot, TrendDirection, TrendsSnapshot } from '../../servicios/fgs26Api'
 import '../../css/ForgerGameShow26.css'
 
 const CATEGORIES = FGS26_CATEGORIES
@@ -654,6 +655,172 @@ function ResetConfirm({ count, busy, onCancel, onConfirm, onClose }: ResetConfir
   )
 }
 
+const TREND_POLL_MS = 15000
+
+const TREND_META: Record<TrendDirection, { symbol: string; label: string }> = {
+  up: { symbol: '↑', label: 'Subiendo' },
+  down: { symbol: '↓', label: 'Bajando' },
+  flat: { symbol: '—', label: 'Estable' },
+}
+
+function TrendBadge({ trend }: { trend: TrendDirection }) {
+  const meta = TREND_META[trend]
+  return (
+    <span
+      className={`trend-badge is-${trend}`}
+      title={meta.label}
+      aria-label={`Tendencia: ${meta.label}`}
+    >
+      <span className="trend-symbol" aria-hidden="true">
+        {meta.symbol}
+      </span>
+      <span className="trend-label">{meta.label}</span>
+    </span>
+  )
+}
+
+function TrendsSection() {
+  const [snapshot, setSnapshot] = useState<TrendsSnapshot | null>(null)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [lastSync, setLastSync] = useState<number | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    let controller: AbortController | null = null
+
+    const load = async () => {
+      if (document.visibilityState !== 'visible') return
+      controller?.abort()
+      controller = new AbortController()
+      try {
+        const data = await fetchTrends(controller.signal)
+        if (cancelled) return
+        setSnapshot(data)
+        setStatus('ready')
+        setLastSync(Date.now())
+      } catch (error) {
+        if (cancelled) return
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setStatus((current) => (current === 'ready' ? 'ready' : 'error'))
+      }
+    }
+
+    void load()
+    const interval = window.setInterval(() => void load(), TREND_POLL_MS)
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void load()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(interval)
+      controller?.abort()
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [])
+
+  const index: Record<string, Record<string, TrendDirection>> = {}
+  if (snapshot) {
+    for (const category of snapshot.categories) {
+      const nominees: Record<string, TrendDirection> = {}
+      for (const nominee of category.nominees) {
+        nominees[nominee.title] = nominee.trend
+      }
+      index[category.id] = nominees
+    }
+  }
+
+  const enoughData = snapshot ? snapshot.totalBallots >= snapshot.minBallots : false
+  const updatedLabel =
+    lastSync !== null
+      ? new Date(lastSync).toLocaleTimeString('es', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        })
+      : null
+
+  return (
+    <section className="trends" aria-labelledby="fgs26-trends-title">
+      <div className="trends-head">
+        <div className="trends-heading">
+          <p className="kicker">Resultados en vivo</p>
+          <h2 className="trends-title" id="fgs26-trends-title">
+            Tendencias de la votación
+          </h2>
+          <p className="trends-sub">
+            Estimación según los votos más recientes. Sin cifras por juego.
+          </p>
+        </div>
+        <div className="trends-status" aria-live="polite">
+          <span
+            className={`trends-live${status === 'ready' ? ' is-live' : ''}`}
+            aria-hidden="true"
+          />
+          <span>
+            {status === 'error'
+              ? 'Sin conexión'
+              : updatedLabel
+                ? `Actualizado ${updatedLabel}`
+                : 'Actualizando…'}
+          </span>
+        </div>
+      </div>
+
+      <div className="trends-legend" aria-label="Leyenda de tendencias">
+        <TrendBadge trend="up" />
+        <TrendBadge trend="down" />
+        <TrendBadge trend="flat" />
+      </div>
+
+      {!snapshot && status === 'loading' && (
+        <p className="trends-empty">Cargando tendencias…</p>
+      )}
+      {!snapshot && status === 'error' && (
+        <p className="trends-empty">No se pudieron cargar las tendencias.</p>
+      )}
+      {snapshot && !enoughData && (
+        <p className="trends-empty">
+          Aún no hay suficientes papeletas para estimar tendencias.
+        </p>
+      )}
+      {snapshot && enoughData && (
+        <div className="trends-grid">
+          {CATEGORIES.map((category) => {
+            const categoryTrends = index[category.id] ?? {}
+            return (
+              <section className="trends-card" key={category.id}>
+                <div className="trends-card-head">
+                  <h3>{category.name}</h3>
+                </div>
+                <ul className="trends-list">
+                  {category.nominees.map((nominee) => {
+                    const trend = categoryTrends[nominee.title] ?? 'flat'
+                    return (
+                      <li className="trends-row" key={nominee.title}>
+                        <span className="trends-name">{nominee.title}</span>
+                        <TrendBadge trend={trend} />
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )
+          })}
+        </div>
+      )}
+
+      {snapshot && snapshot.totalBallots > 0 && (
+        <p className="trends-foot">
+          Basado en {snapshot.totalBallots}{' '}
+          {snapshot.totalBallots === 1 ? 'papeleta' : 'papeletas'} registradas.
+        </p>
+      )}
+    </section>
+  )
+}
+
 export default function ForgerGameShow26() {
   const [screen, setScreen] = useState<Screen>('lobby')
   const [name, setName] = useState('')
@@ -1076,6 +1243,8 @@ export default function ForgerGameShow26() {
                 </button>
               </form>
             </div>
+
+            <TrendsSection />
           </div>
         </main>
       )}

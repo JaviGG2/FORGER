@@ -6,6 +6,26 @@ export interface StoredBallot {
   createdAt: string
 }
 
+export type TrendDirection = 'up' | 'down' | 'flat'
+
+export interface TrendNominee {
+  title: string
+  trend: TrendDirection
+}
+
+export interface TrendCategory {
+  id: string
+  nominees: TrendNominee[]
+}
+
+export interface TrendsSnapshot {
+  updatedAt: string
+  totalBallots: number
+  minBallots: number
+  windowSize: number
+  categories: TrendCategory[]
+}
+
 interface AdminSession {
   token: string
   expiresAt: string
@@ -73,6 +93,10 @@ export async function createBallot(name: string, votes: Record<string, string>) 
     body: JSON.stringify({ name, votes }),
   })
   return data.ballot
+}
+
+export async function fetchTrends(signal?: AbortSignal) {
+  return request<TrendsSnapshot>('/api/results/trends', { signal })
 }
 
 export async function createAdminSession(password: string) {

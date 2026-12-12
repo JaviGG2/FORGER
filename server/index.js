@@ -86,6 +86,87 @@ function normalizeVotes(input) {
   return votes
 }
 
+const TREND_MIN_BALLOTS = 6
+const TREND_RECENT_RATIO = 0.3
+const TREND_MIN_RECENT = 6
+const TREND_MIN_OLDER = 3
+const TREND_THRESHOLD = 0.04
+
+function buildTrends(rows) {
+  const totalBallots = rows.length
+  const windowSize = Math.min(
+    totalBallots,
+    Math.max(TREND_MIN_RECENT, Math.ceil(totalBallots * TREND_RECENT_RATIO)),
+  )
+  const splitIndex = totalBallots - windowSize
+  const olderRows = rows.slice(0, splitIndex)
+  const recentRows = rows.slice(splitIndex)
+
+  const categories = new Map()
+
+  const collect = (ballots, side) => {
+    for (const ballot of ballots) {
+      const votes = ballot?.votes
+      if (!votes || typeof votes !== 'object') continue
+      for (const [categoryId, nominee] of Object.entries(votes)) {
+        if (typeof nominee !== 'string') continue
+        let entry = categories.get(categoryId)
+        if (!entry) {
+          entry = {
+            recentTotal: 0,
+            olderTotal: 0,
+            recent: new Map(),
+            older: new Map(),
+          }
+          categories.set(categoryId, entry)
+        }
+        if (side === 'recent') {
+          entry.recentTotal += 1
+          entry.recent.set(nominee, (entry.recent.get(nominee) || 0) + 1)
+        } else {
+          entry.olderTotal += 1
+          entry.older.set(nominee, (entry.older.get(nominee) || 0) + 1)
+        }
+      }
+    }
+  }
+
+  collect(recentRows, 'recent')
+  collect(olderRows, 'older')
+
+  const result = []
+  for (const [categoryId, entry] of categories) {
+    const titles = new Set([...entry.recent.keys(), ...entry.older.keys()])
+    const enoughData =
+      totalBallots >= TREND_MIN_BALLOTS &&
+      entry.olderTotal >= TREND_MIN_OLDER &&
+      entry.recentTotal > 0
+    const nominees = []
+    for (const title of titles) {
+      const recentVotes = entry.recent.get(title) || 0
+      const olderVotes = entry.older.get(title) || 0
+      let trend = 'flat'
+      if (enoughData) {
+        const recentShare = (recentVotes + 0.5) / (entry.recentTotal + 1)
+        const olderShare = (olderVotes + 0.5) / (entry.olderTotal + 1)
+        const delta = recentShare - olderShare
+        if (delta > TREND_THRESHOLD) trend = 'up'
+        else if (delta < -TREND_THRESHOLD) trend = 'down'
+      }
+      nominees.push({ title, trend })
+    }
+    result.push({ id: categoryId, nominees })
+  }
+
+  return {
+    updatedAt: new Date().toISOString(),
+    totalBallots,
+    minBallots: TREND_MIN_BALLOTS,
+    windowSize,
+    categories: result,
+  }
+}
+
 function sha256(value) {
   return crypto.createHash('sha256').update(value, 'utf8').digest()
 }
@@ -210,6 +291,18 @@ app.post(
       }
       throw error
     }
+  }),
+)
+
+app.get(
+  '/api/results/trends',
+  asyncRoute(async (_req, res) => {
+    const { rows } = await pool.query(
+      'SELECT votes FROM fgs26_ballots WHERE event_id = $1 ORDER BY ballot_no ASC',
+      [EVENT_ID],
+    )
+    res.set('Cache-Control', 'no-store')
+    res.json(buildTrends(rows))
   }),
 )
 
