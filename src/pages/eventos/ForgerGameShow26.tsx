@@ -23,6 +23,23 @@ type ModalState =
   | { kind: 'organizer' }
   | { kind: 'reset'; count: number }
 
+// Cuenta regresiva para activar nominaciones
+// 12/19/2026 a las 1:00 AM (una semana para testing)
+const COUNTDOWN_TARGET = new Date('2026-12-19T01:00:00Z').getTime()
+
+const useCountdown = () => {
+  const [remaining, setRemaining] = useState<number>(() => {
+    const now = new Date().getTime()
+    const diff = COUNTDOWN_TARGET - now
+    return diff > 0 ? Math.ceil(diff / 1000) : 0
+  })
+  useEffect(() => {
+    if (remaining <= 0) return
+    const timer = setTimeout(() => setRemaining(prev => prev - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [remaining])
+  return remaining
+}
 interface ToastItem {
   id: number
   message: string
@@ -869,7 +886,26 @@ export default function ForgerGameShow26() {
     setModal({ kind: 'organizer' })
   }, [])
 
+  const remainingSeconds = useCountdown()
+
+  const formatSeconds = (s: number) => {
+    const hrs = Math.floor(s / 3600)
+    const mins = Math.floor((s % 3600) / 60)
+    const secs = s % 60
+    return `${hrs > 0 ? hrs + 'h ' : ''}${mins > 0 ? mins + 'm ' : ''}${secs}s`
+  }
+
+  // Auto-activar nominaciones cuando la cuenta regresiva llegue a 0
+  useEffect(() => {
+    if (remainingSeconds <= 0) {
+      setScreen('voting')
+    }
+  }, [remainingSeconds, setScreen])
+
   const handleResetVotes = useCallback(async () => {
+    if (!adminToken || resetting) return
+
+    setResetting(true)
     if (!adminToken || resetting) return
 
     setResetting(true)
@@ -971,6 +1007,13 @@ export default function ForgerGameShow26() {
                     <span>03</span> Al terminar recibirás un resumen de tu papeleta.
                   </li>
                 </ul>
+                <div className="lobby-countdown">
+                  <span>Activación: </span>{remainingSeconds > 0 ? (
+                    <span>{formatSeconds(remainingSeconds)}</span>
+                  ) : (
+                    <span style={{ color: 'var(--fgs-green)' }}>¡YA ESTÁN ACTIVAS!</span>
+                  )}
+                </div>
               </div>
 
               <form className="entry-card" onSubmit={handleStart} noValidate>
@@ -1167,6 +1210,13 @@ export default function ForgerGameShow26() {
                                 {initialOf(nominee.title)}
                               </span>
                               <span className="nominee-index">{pad(index + 1)}</span>
+                              {nominee.imagen && (
+                                <img
+                                  src={nominee.imagen}
+                                  alt={nominee.title}
+                                  className="nominee-image"
+                                />
+                              )}
                               <span className="nominee-check" aria-hidden="true">
                                 <CheckIcon />
                               </span>
@@ -1248,7 +1298,7 @@ export default function ForgerGameShow26() {
             <h1 className="confirm-title">Voto registrado</h1>
             <p className="confirm-sub">
               Gracias, <strong>{lastBallot.name}</strong>. Tu papeleta{' '}
-              <span className="mono">#{pad(ballotCount, 4)}</span> se ha guardado correctamente.
+              <span className="mono">#{pad(lastBallot?.ballotNo ?? 0, 4)}</span> se ha guardado correctamente.
             </p>
             <div className="confirm-meta">
               <span>
@@ -1355,7 +1405,7 @@ export default function ForgerGameShow26() {
 
           {modal.kind === 'auth' && (
             <OrganizerAuth
-              onSuccess={() => setModal({ kind: 'organizer' })}
+              onSuccess={handleAuthSuccess}
               onClose={closeModal}
             />
           )}
@@ -1363,13 +1413,17 @@ export default function ForgerGameShow26() {
           {modal.kind === 'organizer' && (
             <OrganizerPanel
               onClose={closeModal}
-              onResetRequest={() => setModal({ kind: 'reset' })}
+              onResetRequest={(count) => setModal({ kind: 'reset', count })}
+              token={adminToken || ''}
+              onSessionExpired={handleSessionExpired}
               showToast={showToast}
             />
           )}
 
           {modal.kind === 'reset' && (
             <ResetConfirm
+              count={modal.count || 0}
+              busy={resetting}
               onCancel={() => setModal({ kind: 'organizer' })}
               onConfirm={handleResetVotes}
               onClose={closeModal}
