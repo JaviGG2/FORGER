@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { navLinks } from '../datos'
+import AuthWidget from './AuthWidget'
 import '../css/Header.css'
 
 export default function Header() {
   return (
     <header className="header">
-      <div className="contenedor header-interno">
+      <div className="contenedor header-interno flex items-center justify-between">
         <Link to="/" className="header-logo">FORGER</Link>
         <nav className="header-nav">
           {navLinks.map(link => (
@@ -14,6 +15,7 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+        <AuthWidget />
       </div>
     </header>
   )

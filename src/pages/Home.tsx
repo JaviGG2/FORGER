@@ -13,23 +13,6 @@ export default function Home() {
 
   return (
     <>
-      <section className="seccion seccion-nominaciones">
-        <div className="contenedor">
-          <Link className="nominaciones-cta" to="/eventos/forger-game-show-26">
-            <div>
-              <p className="nominaciones-kicker">Forger Game Show 26</p>
-              <h2 className="nominaciones-title">Nominaciones</h2>
-              <p className="nominaciones-desc">
-                La votación del público ya está abierta. Elige a los mejores del año.
-              </p>
-            </div>
-            <span className="nominaciones-action">
-              Votar ahora <span aria-hidden="true">→</span>
-            </span>
-          </Link>
-        </div>
-      </section>
-
       <section className="seccion">
         <div className="contenedor">
           <h2 className="seccion-titulo">Productos mas Destacados</h2>
