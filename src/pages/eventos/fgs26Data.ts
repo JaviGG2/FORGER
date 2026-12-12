@@ -25,7 +25,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
     name: 'Juego del Año',
     desc: 'El galardón máximo de la noche. Solo uno puede llevarse el título más codiciado.',
     nominees: [
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/1cd52ca84a3d974c4206e9cb90231956324c5999/library_hero_2x.jpg' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
       { title: 'Clair Obscur: Expedition 33', studio: 'Sandfall Interactive', imagen: '' },
       { title: 'Death Stranding 2: On the Beach', studio: 'Kojima Productions', imagen: '' },
       { title: 'Hollow Knight: Silksong', studio: 'Team Cherry', imagen: '' },
@@ -38,7 +38,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
     name: 'Mejor Dirección',
     desc: 'Reconocimiento a la visión creativa y la ejecución detrás de una experiencia inolvidable.',
     nominees: [
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: '' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
       { title: 'Death Stranding 2: On the Beach', studio: 'Kojima Productions', imagen: '' },
       { title: 'Clair Obscur: Expedition 33', studio: 'Sandfall Interactive', imagen: '' },
       { title: 'Ghost of Yōtei', studio: 'Sucker Punch Productions', imagen: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg' },
@@ -56,7 +56,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
       { title: 'Silent Hill f', studio: 'NeoBards Entertainment', imagen: '' },
       { title: 'Kingdom Come: Deliverance II', studio: 'Warhorse Studios', imagen: '' },
       { title: 'Dispatch', studio: 'AdHoc Studio', imagen: '' },
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: '' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
       { title: 'Hollow Knight: Silksong', studio: 'Team Cherry', imagen: '' },
       { title: 'Hades II', studio: 'Supergiant Games', imagen: '' },
       { title: 'Control Resonant', studio: 'Remedy Entertainment', imagen: '' },
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: '' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
     nominees: [
       { title: 'Silent Hill f', studio: 'NeoBards Entertainment', imagen: '' },
       { title: 'Death Stranding 2: On the Beach', studio: 'Kojima Productions', imagen: '' },
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: '' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
       { title: 'Doom: The Dark Ages', studio: 'id Software', imagen: '' },
       { title: 'Resident Evil Requiem', studio: 'Capcom', imagen: 'https://cdn.akamai.steamstatic.com/steam/apps/3764200/library_hero_2x.jpg' },
       { title: 'Battlefield 6', studio: 'Battlefield Studios', imagen: '' },
@@ -155,7 +155,7 @@ export const FGS26_CATEGORIES: Fgs26Category[] = [
     name: 'Mejor Acción y Aventura',
     desc: 'Mundos que invitan a explorar, descubrir secretos y perderse en ellos.',
     nominees: [
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: '' },
+      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games', imagen: 'https://www.rockstargames.com/VI/_next/static/media/GTAVI_An_Extended_Look_poster.0ijbsha5fo1te.jpg?akim=1&imdensity=1&imwidth=3840' },
       { title: 'Ghost of Yōtei', studio: 'Sucker Punch Productions', imagen: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg' },
       { title: 'Death Stranding 2: On the Beach', studio: 'Kojima Productions', imagen: '' },
       { title: 'Metroid Prime 4: Beyond', studio: 'Retro Studios', imagen: '' },
