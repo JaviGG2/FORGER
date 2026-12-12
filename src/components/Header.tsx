@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { navLinks } from '../datos'
-import AuthWidget from './AuthWidget'
 import '../css/Header.css'
 
 export default function Header() {
@@ -15,7 +14,6 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <AuthWidget />
       </div>
     </header>
   )
